@@ -8,6 +8,12 @@
   'use strict';
   g.NOTES = [
     {
+      v: '2.20.0', date: '5 décembre 2026',
+      items: [
+        "Ambiance accueil : 2 nouvelles musiques, « Bienvenue dans le futur » et « Prestige ». L'accueil compte maintenant 4 musiques."
+      ]
+    },
+    {
       v: '2.19.1', date: '20 novembre 2026',
       items: [
         "Version stable : relecture complète et tests de plusieurs heures. Une trentaine de cas rares sont corrigés.",

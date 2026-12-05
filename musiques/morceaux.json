@@ -13,5 +13,7 @@
   { "titre": "Overtake", "fichier": "LaserBeat 13 - Overtake.mp3", "playlist": "Laser Arena", "bpm": 0, "duree": 71.8, "lufs": -3.8, "fin": 69.2 },
   { "titre": "Night Raid", "fichier": "LaserBeat 15 - Night Raid.mp3", "playlist": "Laser Arena", "bpm": 0, "duree": 72.4, "lufs": -6.4, "fin": 69.4 },
   { "titre": "Ambiance Pop", "fichier": "LaserBeat 7 - Ambiance Pop.mp3", "playlist": "Ambiance accueil", "bpm": 0, "duree": 107.0, "lufs": -18.4, "fin": 105.4 },
-  { "titre": "Ambiance Pop II", "fichier": "LaserBeat 8 - Ambiance Pop II.mp3", "playlist": "Ambiance accueil", "bpm": 0, "duree": 118.9, "lufs": -16.7, "fin": 111.1 }
+  { "titre": "Ambiance Pop II", "fichier": "LaserBeat 8 - Ambiance Pop II.mp3", "playlist": "Ambiance accueil", "bpm": 0, "duree": 118.9, "lufs": -16.7, "fin": 111.1 },
+  { "titre": "Bienvenue dans le futur", "fichier": "LaserBeat 16 - Bienvenue dans le futur.mp3", "playlist": "Ambiance accueil", "bpm": 0, "duree": 185.5, "lufs": -15.7, "fin": 185.0 },
+  { "titre": "Prestige", "fichier": "LaserBeat 17 - Prestige.mp3", "playlist": "Ambiance accueil", "bpm": 0, "duree": 110.0, "lufs": -15.1, "fin": 109.5 }
 ]
