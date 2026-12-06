@@ -70,7 +70,8 @@ const seekNearEnd = (w, s = 1) => w.evaluate(s => {
 const logOf = dir => { try { return fs.readFileSync(path.join(dir, 'laserbeat.log'), 'utf8'); } catch (e) { return ''; } };
 
 const tests = [];
-const test = (name, fn) => tests.push({ name, fn });
+// limite : temps maximum du test en ms (3 min par défaut)
+const test = (name, fn, limite) => tests.push({ name, fn, limite });
 
 /* ------------------------------------------------------------------ */
 test('Démarrage : fenêtre Musique ML, sans menu, fichiers locaux, 20 morceaux', async () => {
@@ -663,7 +664,7 @@ test('Mac : mise à jour automatique, l\'ancienne appli remplacée et rien ne tr
   assert(logOf(dir).includes('[maj] remplacement de'), 'remplacement non noté dans le journal');
   fs.rmSync(apps, { recursive: true, force: true });
   }
-});
+}, 8 * 60 * 1000); // deux mises à jour complètes, dont un vrai téléchargement de ~260 Mo depuis GitHub
 
 test('Mac : nouvelle version annoncée, à télécharger sur le site, sans couper la musique', async () => {
   const dir = newDataDir('maj-mac');
@@ -1127,7 +1128,7 @@ if (process.env.LASERBEAT_ONLY) { const keep = tests.filter(t => t.name.includes
   for (const t of tests) {
     const t0 = Date.now();
     try {
-      await Promise.race([t.fn(), sleep(ENDURANCE ? 2400000 : 180000).then(() => { throw new Error('test trop long'); })]);
+      await Promise.race([t.fn(), sleep(ENDURANCE ? 2400000 : (t.limite || 180000)).then(() => { throw new Error('test trop long'); })]);
       console.log(`  OK    ${t.name} (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
     } catch (e) {
       failed++;
