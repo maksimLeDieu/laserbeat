@@ -20,5 +20,6 @@
   { "titre": "Bienvenue dans le futur", "fichier": "LaserBeat 16 - Bienvenue dans le futur.mp3", "playlist": "Ambiance accueil", "bpm": 0, "duree": 185.5, "lufs": -15.7, "fin": 185.0 },
   { "titre": "Prestige", "fichier": "LaserBeat 17 - Prestige.mp3", "playlist": "Ambiance accueil", "bpm": 0, "duree": 110.0, "lufs": -15.1, "fin": 109.5 },
   { "titre": "Accueil Electro", "fichier": "LaserBeat 21 - Accueil Electro.mp3", "playlist": "Ambiance accueil", "bpm": 0, "duree": 158.4, "lufs": -15.8, "fin": 158.4 },
-  { "titre": "Accueil Hip Hop", "fichier": "LaserBeat 22 - Accueil Hip Hop.mp3", "playlist": "Ambiance accueil", "bpm": 0, "duree": 157.4, "lufs": -15.0, "fin": 157.1 }
+  { "titre": "Accueil Hip Hop", "fichier": "LaserBeat 22 - Accueil Hip Hop.mp3", "playlist": "Ambiance accueil", "bpm": 0, "duree": 157.4, "lufs": -15.0, "fin": 157.1 },
+  { "titre": "Urbain", "fichier": "LaserBeat 23 - Urbain.mp3", "playlist": "Ambiance accueil", "bpm": 0, "duree": 148.8, "lufs": -14.9, "fin": 147.4 }
 ]

@@ -10,7 +10,7 @@
     {
       v: '2.22.0', date: '23 décembre 2026',
       items: [
-        "Ambiance accueil : 2 nouvelles musiques, « Accueil Electro » et « Accueil Hip Hop ». L'accueil compte maintenant 6 musiques."
+        "Ambiance accueil : 3 nouvelles musiques, « Accueil Electro », « Accueil Hip Hop » et « Urbain ». L'accueil compte maintenant 7 musiques."
       ]
     },
     {
