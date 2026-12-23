@@ -8,6 +8,12 @@
   'use strict';
   g.NOTES = [
     {
+      v: '2.22.0', date: '23 décembre 2026',
+      items: [
+        "Ambiance accueil : 2 nouvelles musiques, « Accueil Electro » et « Accueil Hip Hop ». L'accueil compte maintenant 6 musiques."
+      ]
+    },
+    {
       v: '2.21.0', date: '5 décembre 2026',
       items: [
         "Laser Arena : 3 nouvelles musiques pour les parties, « Black Ice », « Midnight Drift » et « Neon Drift »."

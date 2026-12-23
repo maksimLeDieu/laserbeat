@@ -74,7 +74,7 @@ const tests = [];
 const test = (name, fn, limite) => tests.push({ name, fn, limite });
 
 /* ------------------------------------------------------------------ */
-test('Démarrage : fenêtre Musique ML, sans menu, fichiers locaux, 20 morceaux', async () => {
+test('Démarrage : fenêtre Musique ML, sans menu, fichiers locaux, 22 morceaux', async () => {
   const { app, w, errors } = await launch(newDataDir('demarrage'));
   const info = await app.evaluate(({ BrowserWindow, Menu }) => {
     const b = BrowserWindow.getAllWindows()[0];
@@ -89,7 +89,7 @@ test('Démarrage : fenêtre Musique ML, sans menu, fichiers locaux, 20 morceaux'
   assert(info.url.startsWith('file:'), 'interface non locale : ' + info.url);
   assert(info.throttle === false, 'ralentissement en arrière-plan actif');
   const n = await w.evaluate(() => window.laserbeat.tracks.length);
-  assert(n === 20, 'morceaux fournis : ' + n);
+  assert(n === 22, 'morceaux fournis : ' + n);
   assert(/^v\d+\.\d+\.\d+/.test(await w.textContent('#ver')), 'version non affichée');
   assert(!errors.length, 'erreurs : ' + errors.join(' | '));
   await close(app);
@@ -459,7 +459,7 @@ test('Fondu réel : les deux morceaux se mélangent pendant 3 s de vraie musique
     }
     return out;
   });
-  assert(mesures.length === 20, 'morceaux mesurés : ' + mesures.length);
+  assert(mesures.length === 22, 'morceaux mesurés : ' + mesures.length);
   for (const m of mesures) {
     assert(m.end > 10 && m.end <= m.dur + 0.2, m.title + ' : « fin » absente ou fausse dans morceaux.json (relancer outils/fin-morceaux.py) : ' + m.end);
     // « musique » et « silence » se jugent par rapport au niveau moyen du morceau (les musiques d'accueil sont plus douces)
@@ -691,7 +691,7 @@ test('Fin de playlist : la musique continue (répétition de la playlist par dé
   assert(await w.evaluate(() => document.querySelector('#bRep').classList.contains('on')), 'répétition non active par défaut');
   const rows = await w.$$('#view .trow:not(.thead)');
   await rows[rows.length - 1].click();                               // dernier morceau de la playlist
-  assert(await waitFor(async () => (await title(w)) === 'Prestige' && await playing(w), 10000), 'dernier morceau non lancé');
+  assert(await waitFor(async () => (await title(w)) === 'Accueil Hip Hop' && await playing(w), 10000), 'dernier morceau non lancé');
   await w.waitForTimeout(2500); await seekNearEnd(w, 1);
   assert(await waitFor(async () => (await title(w)) === 'Phonk Laser Game' && await playing(w), 10000), 'la musique s\'arrête en fin de playlist');
   await close(app);
@@ -717,17 +717,17 @@ test('Page « Ambiance accueil » : ajout de morceaux séparés du laser game', 
   await w.click('#n-accueil');
   assert((await w.textContent('#ttl')) === 'Ambiance accueil', 'page non ouverte');
   const fournis = await w.$$eval('#view .trow:not(.thead) .tn', r => r.map(x => x.textContent));
-  assert(fournis.join('|') === 'Ambiance Pop|Ambiance Pop II|Bienvenue dans le futur|Prestige', 'musiques d\'accueil fournies : ' + fournis.join(', '));
+  assert(fournis.join('|') === 'Ambiance Pop|Ambiance Pop II|Bienvenue dans le futur|Prestige|Accueil Electro|Accueil Hip Hop', 'musiques d\'accueil fournies : ' + fournis.join(', '));
   await w.click('text=Ajouter des morceaux');
   assert(await waitFor(async () => (await w.$$eval('#view .trow:not(.thead) .tn', r => r.map(x => x.textContent))).includes('Ambiance douce'), 5000), 'morceau non ajouté à l\'accueil');
   const json = JSON.parse(fs.readFileSync(path.join(dir, 'musiques', 'morceaux.json'), 'utf8'));
   assert(json.some(e => e.fichier === 'Ambiance douce.mp3' && e.playlist === 'Ambiance accueil'), 'mauvaise playlist enregistrée');
   await w.click('.pli >> text=Laser Arena'); await w.waitForTimeout(300);
   const arena = await w.$$eval('#view .trow:not(.thead) .tn', r => r.map(x => x.textContent));
-  assert(!arena.includes('Ambiance douce') && !arena.includes('Ambiance Pop') && !arena.includes('Ambiance Pop II') && !arena.includes('Bienvenue dans le futur') && !arena.includes('Prestige') && arena.length === 16, 'musique d\'accueil mélangée à Laser Arena');
+  assert(!arena.includes('Ambiance douce') && !arena.includes('Ambiance Pop') && !arena.includes('Ambiance Pop II') && !arena.includes('Bienvenue dans le futur') && !arena.includes('Prestige') && !arena.includes('Accueil Electro') && !arena.includes('Accueil Hip Hop') && arena.length === 16, 'musique d\'accueil mélangée à Laser Arena');
   await w.click('.pli >> text=LaserBeats'); await w.waitForTimeout(300);
   const all = await w.$$eval('#view .trow:not(.thead) .tn', r => r.map(x => x.textContent));
-  assert(all.includes('Ambiance douce') && all.includes('Mandelao') && all.includes('Night Raid') && all.length === 21, 'LaserBeats ne réunit pas toute la musique : ' + all.join(', '));
+  assert(all.includes('Ambiance douce') && all.includes('Mandelao') && all.includes('Night Raid') && all.length === 23, 'LaserBeats ne réunit pas toute la musique : ' + all.join(', '));
   assert(!errors.length, 'erreurs : ' + errors.join(' | '));
   await close(app);
 });
@@ -1040,7 +1040,7 @@ test('Multi-écoute : Arène et Accueil en même temps, chacune sa playlist, son
   assert(A1.length === 1 && A1[0].sink === 'arene-1', 'arène : ' + JSON.stringify(A1));
   assert(Z1[0].sink === 'accueil-2', 'accueil : ' + JSON.stringify(Z1));
   const zt = await w.textContent('#zT');
-  assert(['Ambiance Pop', 'Ambiance Pop II', 'Bienvenue dans le futur', 'Prestige'].includes(zt), 'morceau de l\'accueil : ' + zt);
+  assert(['Ambiance Pop', 'Ambiance Pop II', 'Bienvenue dans le futur', 'Prestige', 'Accueil Electro', 'Accueil Hip Hop'].includes(zt), 'morceau de l\'accueil : ' + zt);
   assert(!(await w.textContent('#npT')).startsWith('Ambiance'), 'l\'arène a basculé sur l\'accueil');
   // volumes séparés
   const av = (await arena(w))[0].v;
